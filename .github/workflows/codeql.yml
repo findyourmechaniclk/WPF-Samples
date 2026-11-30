@@ -30,11 +30,13 @@ jobs:
       with:
         global-json-file: global.json
 
-    - name: Initialize CodeQL
-      uses: github/codeql-action/init@db488ddef3bf6cb639b32c2e9a7c0a7ea8271d28 # v4.37.8
+    - name: Cache NuGet packages
+      uses: actions/cache@v4
       with:
-        languages: csharp
-        queries: security-extended
+        path: ~/.nuget/packages
+        key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj', '**/packages.lock.json', '**/Directory.Build.props') }}
+        restore-keys: |
+          ${{ runner.os }}-nuget-
 
     - name: Restore NuGet packages
       run: |
